@@ -1,0 +1,32 @@
+<!-- @dsCard height=320 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+html,body{margin:0;background:var(--surface);color:var(--text);font-family:var(--font-sans)}
+*{box-sizing:border-box}
+.d{font-family:var(--font-display);font-style:italic;font-weight:700;font-variation-settings:'opsz' 144;letter-spacing:-.035em;line-height:.92;margin:0}
+.wm{font-family:var(--font-display);font-style:italic;font-weight:900;font-variation-settings:'opsz' 144;letter-spacing:-.05em;line-height:1;margin:0}
+.ey{font:500 12px/16px var(--font-sans);letter-spacing:.32em;text-transform:uppercase;margin:0}
+.lb{font:600 13px/18px var(--font-sans);letter-spacing:.05em;text-transform:uppercase;margin:0}
+.sm{font:500 13px/20px var(--font-sans);margin:0}
+.mono{font:500 12px/18px ui-monospace,Menlo,monospace;margin:0}
+.mint{background:var(--mint);color:var(--mint-ink)}.yuzu{background:var(--yuzu);color:var(--yuzu-ink)}.orange{background:var(--orange);color:var(--orange-ink)}.peach{background:var(--peach);color:var(--peach-ink)}.cherry{background:var(--cherry);color:var(--cherry-ink)}
+.cv{position:relative;width:960px;height:320px;background:var(--surface);overflow:hidden}
+.cv svg{position:absolute;left:0;top:0}
+.t{position:absolute;left:48px;bottom:44px;max-width:440px}
+.n{font-size:120px;color:var(--text)}
+.g{color:var(--text-muted);margin-top:16px;font-size:13px;line-height:20px}
+.f1{fill:var(--mint)}.f2{fill:var(--yuzu)}.f3{fill:var(--orange)}.f4{fill:var(--peach)}.f5{fill:var(--cherry)}
+.cap{fill:var(--chrome)}
+</style>
+<div class="cv">
+<svg width="960" height="320" viewBox="0 0 960 320" aria-hidden="true">
+<!-- blocks: mint, yuzu, orange, peach, cherry × 64px (space-16) wide, bleeding off the bottom edge; chrome for the caps
+     arrangement: five cans in collection order, staggered in space-8 steps so the row rises to orange and falls again, x 512–928 with space-6 gaps
+     pattern: literal motif — the chrome dome cap, wider than the can ("chrome is materiaal": the one shape people remember), five discs
+     scales: space-16 width, space-6 gap, space-8 height steps, can corner radius-sm, cap = ellipse 80 × 48 -->
+<rect class="f1" x="512" y="136" width="64" height="200" rx="2"/><rect class="f2" x="600" y="104" width="64" height="232" rx="2"/><rect class="f3" x="688" y="72" width="64" height="264" rx="2"/><rect class="f4" x="776" y="104" width="64" height="232" rx="2"/><rect class="f5" x="864" y="136" width="64" height="200" rx="2"/>
+<ellipse class="cap" cx="544" cy="116" rx="40" ry="24"/><ellipse class="cap" cx="632" cy="84" rx="40" ry="24"/><ellipse class="cap" cx="720" cy="52" rx="40" ry="24"/><ellipse class="cap" cx="808" cy="84" rx="40" ry="24"/><ellipse class="cap" cx="896" cy="116" rx="40" ry="24"/>
+</svg>
+<div class="t"><p class="wm n">Pssst.</p><p class="ey g">What's your moment?</p></div>
+</div>
+<script></script>
