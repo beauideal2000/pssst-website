@@ -84,6 +84,7 @@ const indexEls = [...index.querySelectorAll('button')];
 const nav = $('#nav');
 const stage = $('#stage');
 const steps = flavors.length - 1;
+const stacked = window.matchMedia('(max-width: 860px), (max-aspect-ratio: 13/10)');
 const colors = flavors.map((f) => gsap.utils.splitColor(f.color));
 const mix = (a, b, t) => `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(',')})`;
 let active = -1;
@@ -124,11 +125,12 @@ function updateStory() {
   if (scene3d) {
     scene3d.state.enter = enter;
     scene3d.state.pos = pos;
+    scene3d.state.bg.setRGB(...colors[i0].map((v, k) => (v + (colors[i0 + 1][k] - v) * f) / 255), 'srgb');
     stage.style.transform = exit ? `translate3d(0,${-exit}px,0)` : '';
     stage.style.visibility = exit >= vh ? 'hidden' : 'visible';
   }
   // The nav steps aside while the story fills the screen on small screens only.
-  nav.classList.toggle('is-away', window.innerWidth <= 860 && enter > 0.6 && exit === 0);
+  nav.classList.toggle('is-away', stacked.matches && enter > 0.6 && exit === 0);
 }
 
 index.addEventListener('click', (e) => {

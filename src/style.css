@@ -68,18 +68,19 @@ button { font: inherit; color: inherit; }
 .nav {
   position: fixed; z-index: 50; top: 14px; left: 14px; right: 14px;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 8px 8px 8px 24px;
-  background: var(--surface-raised); border: 1px solid var(--hairline); border-radius: var(--radius-pill);
+  pointer-events: none; /* three separate pills, so the bar never covers a face in the photos */
   transition: transform 500ms var(--ease-out);
 }
+.nav > * { pointer-events: auto; }
+.nav__mark, .nav__links { background: var(--surface-raised); border: 1px solid var(--hairline); border-radius: var(--radius-pill); }
 .nav.is-away { transform: translateY(calc(-100% - 20px)); }
-.nav__mark { font-size: 28px; line-height: 1; font-weight: 900; letter-spacing: -0.05em; color: var(--bordeaux); text-decoration: none; padding: 4px 2px 6px; }
-.nav__links { display: flex; gap: clamp(16px, 3vw, 40px); }
+.nav__mark { font-size: 28px; line-height: 1; font-weight: 900; letter-spacing: -0.05em; color: var(--bordeaux); text-decoration: none; padding: 9px 20px 12px; }
+.nav__links { display: flex; gap: clamp(12px, 2.4vw, 32px); padding: 5px 22px; }
 .nav__links a { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; padding: 8px 4px; }
 .nav__links a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .nav__bag {
   font: 700 13px/20px var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase;
-  background: var(--bordeaux); color: var(--cream); border: 0; border-radius: var(--radius-pill); padding: 10px 20px; cursor: pointer;
+  background: var(--bordeaux); color: var(--cream); border: 0; border-radius: var(--radius-pill); padding: 14px 22px; cursor: pointer;
   display: inline-flex; gap: 8px; align-items: center;
 }
 .nav__bag span { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--cream); color: var(--bordeaux); font-size: 12px; letter-spacing: 0; }
@@ -103,7 +104,7 @@ button { font: inherit; color: inherit; }
   position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: clamp(20px, 4vh, 40px);
   display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
 }
-.hero__sub { max-width: 23ch; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.5; font-weight: 500; }
+.hero__sub { max-width: min(23ch, 14vw); font-size: clamp(15px, 1.25vw, 19px); line-height: 1.5; font-weight: 500; }
 .hero__cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
 .hero__fallback { display: none; }
 .no-webgl .hero__fallback { display: block; position: absolute; inset: auto 0 0 0; width: 100%; height: 62%; object-fit: cover; }
@@ -120,9 +121,11 @@ button { font: inherit; color: inherit; }
 .story__bg, .story__ui { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .story__bg { z-index: 1; background: var(--bg-c); overflow: hidden; }
 .story__ui { z-index: 3; margin-top: -100vh; margin-top: -100svh; color: var(--ink-c); pointer-events: none; }
-.story__photos { position: absolute; left: 0; top: 0; width: 50%; height: 100%; background: var(--ink); }
-.story__photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left bottom; will-change: clip-path; }
-.story__items { position: absolute; left: 50%; right: 0; bottom: 0; top: 0; }
+/* The photo always keeps its 3:4 shape, so faces (top) and headline (bottom) are both in view. */
+.story { --photo-w: 75vh; --photo-w: calc(100svh * 0.75); }
+.story__photos { position: absolute; left: 0; top: 0; width: var(--photo-w); height: 100%; background: var(--ink); }
+.story__photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: clip-path; }
+.story__items { position: absolute; left: var(--photo-w); right: 0; bottom: 0; top: 0; }
 .story__item {
   position: absolute; left: clamp(20px, 3vw, 48px); bottom: clamp(24px, 5vh, 48px); max-width: 300px;
   opacity: 0; transform: translateY(14px); visibility: hidden;
@@ -143,9 +146,9 @@ button { font: inherit; color: inherit; }
 .story__index button[aria-current='true']::after { transform: scaleX(1); }
 .story__index button:hover { opacity: 1; }
 @media (max-width: 1100px) { .story__index { display: none; } }
-@media (max-width: 860px) {
-  .story__photos { width: 100%; height: 50%; }
-  .story__items { left: 0; top: 50%; }
+@media (max-width: 860px), (max-aspect-ratio: 13/10) {
+  .story__photos { left: 50%; top: 14px; transform: translateX(-50%); width: auto; height: min(56vh, calc((100vw - 28px) * 1.3333)); height: min(56svh, calc((100vw - 28px) * 1.3333)); aspect-ratio: 3 / 4; }
+  .story__items { left: 0; }
   .story__item { max-width: 46%; bottom: 20px; left: 20px; }
   .story__name { font-size: clamp(32px, 9.5vw, 52px); }
   .story__meta { margin: 8px 0 14px; font-size: 13px; }

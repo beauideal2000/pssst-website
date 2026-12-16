@@ -5,7 +5,9 @@ const TAU = Math.PI * 2;
 const CAM_Z = 12;
 const FOV = 30;
 const RING_X = 0.95; // carousel: narrow and deep, so the neighbours sit behind the front can
-const RING_Z = 1.5;
+const RING_Z = 2.4;
+const FOG_NEAR = 12.7; // just behind the can in focus
+const FOG_DEPTH = 2.0; // per unit of carousel scale: neighbours fade well into the background colour, the two at the back almost fully
 const LINE_GAP = 1.28;
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -68,6 +70,8 @@ export async function createScene(canvas, flavors) {
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+  // Fog in the page's background colour: whatever is not in focus sinks into it.
+  scene.fog = new THREE.Fog(0xffffff, FOG_NEAR, 4000);
   pmrem.dispose();
 
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 60);
@@ -138,6 +142,7 @@ export async function createScene(canvas, flavors) {
     pos: 0,            // which flavour is in front (0..4, fractional while turning)
     intro: flavors.map(() => 0), // per-can load-in, 0..1
     pointer: { x: 0, y: 0 },
+    bg: new THREE.Color(0xffffff), // current story background, set from the page
   };
   const smooth = { px: 0, py: 0 };
   let W = 1, H = 1, visW = 1, visH = 1;
@@ -160,19 +165,28 @@ export async function createScene(canvas, flavors) {
 
   function render(time) {
     const t = time / 1000;
-    const wide = W > 860;
+    const wide = W > 860 && W / H > 1.3; // same condition as the stacked layout in the CSS
     const m = state.enter * state.enter * (3 - 2 * state.enter); // smoothstep
 
     // Hero line-up: a row on wide screens, a tight overlapping cluster on narrow ones.
-    const gap = wide ? Math.min(LINE_GAP, (visW * 0.8) / (n - 1 + 0.9)) : 0.92;
+    const gap = wide ? Math.min(LINE_GAP, (visW * 0.66) / (n - 1 + 0.9)) : 0.92;
     const lineScale = wide ? Math.min(1.08, gap / 1.0) : Math.min(1, (visW * 0.94) / (gap * (n - 1) + 1.14));
     const lineY = wide ? -visH * 0.115 : -visH * 0.075;
 
     // Story carousel: right half on wide screens, lower half on narrow ones.
-    const ringScale = wide ? Math.min(1.2, (visW * 0.5 * 0.9) / 3.2, (visH * 0.8) / 3.5) : Math.min(0.6, (visH * 0.5 * 0.8) / 3.5);
-    const cx = wide ? visW * 0.25 + 0.5 : visW * 0.21;
-    const cy = wide ? visH * 0.045 : -visH * 0.265;
-    const ringX = wide ? RING_X : 0.66;
+    // Wide: the photo keeps its 3:4 shape at full height, the cans get the rest. Stacked: photo card on top, cans below.
+    const photoFrac = (0.75 * H) / W;
+    const cardBottom = (14 + Math.min(0.56 * H, (W - 28) * 1.3333)) / H;
+    const zoneH = (1 - cardBottom) * visH;
+    const ringScale = wide
+      ? Math.min(1.3, ((1 - photoFrac) * visW * 0.9) / 3.0, (visH * 0.8) / 3.5)
+      : Math.min(0.8, (zoneH * 0.88) / 3.5);
+    const cx = wide ? ((photoFrac + 1) / 2 - 0.5) * visW + 0.4 : visW * 0.2;
+    const cy = wide ? visH * 0.045 : (0.5 - (cardBottom + 1) / 2) * visH - 0.05;
+    const ringX = wide ? RING_X : 0.7;
+
+    scene.fog.color.copy(state.bg);
+    scene.fog.far = FOG_NEAR + (FOG_DEPTH * ringScale) / Math.max(m * m, 0.0008);
 
     smooth.px = lerp(smooth.px, state.pointer.x, 0.06);
     smooth.py = lerp(smooth.py, state.pointer.y, 0.06);
@@ -192,7 +206,9 @@ export async function createScene(canvas, flavors) {
       const intro = state.intro[i];
       const io = 1 - intro;
       can.position.set(lerp(lx, rx, m), lerp(ly, ry, m) - io * io * visH * 1.1, lerp(lz, rz, m));
-      can.scale.setScalar(lerp(lineScale, ringScale, m));
+      // The can in focus is full size; the others shrink a little as they turn away.
+      const focus = Math.max(0, Math.cos(a));
+      can.scale.setScalar(lerp(lineScale, ringScale * lerp(0.8, 1, focus), m));
       // Label faces the camera; one full turn per change of flavour, plus a little life.
       can.rotation.y = (state.pos - i) * TAU * m + io * Math.PI * 1.5 + smooth.px * 0.35 + Math.sin(t * 0.5 + i * 1.7) * 0.06;
       can.rotation.x = -smooth.py * 0.08;
