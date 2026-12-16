@@ -6,8 +6,8 @@ const CAM_Z = 12;
 const FOV = 30;
 const RING_X = 0.95; // carousel: narrow and deep, so the neighbours sit behind the front can
 const RING_Z = 2.4;
-const FOG_NEAR = 12.7; // just behind the can in focus
-const FOG_DEPTH = 2.0; // per unit of carousel scale: neighbours fade well into the background colour, the two at the back almost fully
+const FOG_NEAR = 0.35; // fade starts just behind the can in focus (per unit of carousel scale)
+const FOG_DEPTH = 2.2; // per unit of carousel scale: neighbours fade well into the background colour, the two at the back almost fully
 const LINE_GAP = 1.28;
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -71,7 +71,7 @@ export async function createScene(canvas, flavors) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
   // Fog in the page's background colour: whatever is not in focus sinks into it.
-  scene.fog = new THREE.Fog(0xffffff, FOG_NEAR, 4000);
+  scene.fog = new THREE.Fog(0xffffff, CAM_Z, 4000);
   pmrem.dispose();
 
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 60);
@@ -186,7 +186,8 @@ export async function createScene(canvas, flavors) {
     const ringX = wide ? RING_X : 0.7;
 
     scene.fog.color.copy(state.bg);
-    scene.fog.far = FOG_NEAR + (FOG_DEPTH * ringScale) / Math.max(m * m, 0.0008);
+    scene.fog.near = CAM_Z + FOG_NEAR * ringScale;
+    scene.fog.far = scene.fog.near + (FOG_DEPTH * ringScale) / Math.max(m * m, 0.0008);
 
     smooth.px = lerp(smooth.px, state.pointer.x, 0.06);
     smooth.py = lerp(smooth.py, state.pointer.y, 0.06);
