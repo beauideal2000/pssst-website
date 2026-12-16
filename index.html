@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="cream">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pssst. Vitamin Mist in five flavours</title>
+  <meta name="description" content="Pssst. Vitamin Mist in five flavours, 50 ml each. One for every moment of your day.">
+  <meta name="theme-color" content="#f4ecdd">
+  <meta property="og:title" content="Pssst. What's your moment?">
+  <meta property="og:description" content="Vitamin Mist in five flavours, 50 ml each.">
+  <meta property="og:image" content="./img/collection.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%236e0f1e'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f4ecdd'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600..900&family=Montserrat:wght@400;500;600;700;800&display=swap">
+  <script type="module" crossorigin src="./assets/index-_2IPtiEn.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DpA_OQFV.css">
+</head>
+<body>
+  <a class="skip" href="#collection">Skip to the collection</a>
+
+  <header class="nav" id="nav">
+    <a class="nav__mark" href="#top" aria-label="Pssst. home">Pssst.</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#moments">Moments</a>
+      <a href="#collection">Collection</a>
+      <a href="#box">The box</a>
+    </nav>
+    <button class="nav__bag" id="bagButton" type="button" aria-haspopup="dialog" aria-controls="bag">Bag <span id="bagCount" aria-live="polite">0</span></button>
+  </header>
+
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <h1 class="hero__title"><span class="ln"><span>What’s your</span></span><span class="ln ln--2"><span>moment?</span></span></h1>
+      <img class="hero__fallback" src="./img/collection.webp" alt="Five cans of Pssst. Vitamin Mist in a row" width="1536" height="1024">
+      <div class="hero__foot">
+        <p class="hero__sub">Vitamin Mist in five flavours. One for every part of your day, 50&nbsp;ml each.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#collection">Shop the collection</a>
+          <a class="btn btn--line" href="#moments">Find your moment</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="moments" aria-label="Five moments">
+      <div class="story__bg" id="storyBg"><div class="story__photos" id="storyPhotos"></div></div>
+      <div class="story__ui" id="storyUi">
+        <ol class="story__index" id="storyIndex" aria-label="Jump to a moment"></ol>
+        <div class="story__items" id="storyItems"></div>
+      </div>
+    </section>
+
+    <section class="collection" id="collection">
+      <div class="wrap collection__head">
+        <h2 class="display-l">Five flavours.<br>One for every moment.</h2>
+        <p class="body-l">From first light to lights out. Each one is 50&nbsp;ml, with a chrome cap on top.</p>
+      </div>
+      <figure class="collection__photo" id="collectionPhoto">
+        <img src="./img/collection.webp" alt="The Pssst. collection: Arctic Mint, Yuzu Lime, Blood Orange, White Peach and Black Cherry, each with its fruit" width="1536" height="1024" loading="lazy">
+      </figure>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="statement" id="statement">
+      <p class="statement__text" id="statementText">Fifty millilitres. A chrome cap. And a name you say under your breath.</p>
+    </section>
+
+    <section class="box" id="box">
+      <figure class="box__photo" id="boxPhoto">
+        <img src="./img/giftbox.jpg" alt="The Pssst. gift box in cream linen, open, with five cans on bordeaux velvet" width="1254" height="1254" loading="lazy">
+      </figure>
+      <div class="box__text">
+        <h2 class="display-l">All five.<br>One box.</h2>
+        <p class="body-l">Cream linen outside, bordeaux velvet inside, and every moment in order from morning to night.</p>
+        <button class="btn btn--cream" type="button" data-add="box">Add the box to bag</button>
+      </div>
+    </section>
+
+    <section class="lines" id="lines" aria-label="Campaign lines">
+      <div class="lines__row" data-dir="-1"></div>
+      <div class="lines__row" data-dir="1"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot__mark" aria-hidden="true">Pssst.</p>
+    <div class="foot__row">
+      <p class="eyebrow">What’s your moment?</p>
+      <nav aria-label="Footer"><a href="#moments">Moments</a><a href="#collection">Collection</a><a href="#box">The box</a></nav>
+      <p class="small">© 2026 Pssst.</p>
+    </div>
+  </footer>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="bag" id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" inert>
+    <header class="bag__head">
+      <h2 class="display-s" id="bagTitle">Your bag</h2>
+      <button class="bag__close" id="bagClose" type="button">Close</button>
+    </header>
+    <div class="bag__body" id="bagBody"></div>
+    <footer class="bag__foot" id="bagFoot"></footer>
+  </aside>
+
+</body>
+</html>
